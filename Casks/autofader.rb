@@ -9,7 +9,7 @@ cask "autofader" do
 
   app "AutoFader.app"
 
-  postflight do
-    system_command "/usr/bin/xattr", args: ["-cr", "#{appdir}/AutoFader.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-cr", "{{appdir}}/AutoFader.app"]
   end
 end
